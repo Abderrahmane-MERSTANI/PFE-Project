@@ -23,15 +23,15 @@
             <div class="search-card__grid">
                 <div class="field">
                     <label for="origin">Departure</label>
-                    <input type="text" id="origin" name="origin" placeholder="Paris or PAR" required>
+                    <input type="text" id="origin" name="origin" placeholder="Paris or PAR">
                 </div>
                 <div class="field">
                     <label for="destination">Destination</label>
-                    <input type="text" id="destination" name="destination" placeholder="Dubai or DXB" required>
+                    <input type="text" id="destination" name="destination" placeholder="Dubai or DXB">
                 </div>
                 <div class="field">
                     <label for="depart_date">Depart date</label>
-                    <input type="date" id="depart_date" name="depart_date" required>
+                    <input type="date" id="depart_date" name="depart_date">
                 </div>
                 <div class="field">
                     <label for="return_date">Return date</label>
@@ -42,8 +42,11 @@
                     <input type="number" id="passengers" name="passengers" min="1" max="9" value="1">
                 </div>
             </div>
-            <button class="btn btn--primary" type="submit">Search flights</button>
-            <p class="helper">Use a city name or IATA code (ex: Paris/PAR, Dubai/DXB).</p>
+            <div class="search-card__actions">
+                <button class="btn btn--primary" type="submit">Search flights</button>
+                <a class="btn btn--ghost" href="<?= base_url('flights') ?>">Browse live flights</a>
+            </div>
+            <p class="helper">Use a city name or IATA code (ex: Paris/PAR, Dubai/DXB). Leave fields empty to browse live flights worldwide.</p>
         </form>
     </div>
 </section>

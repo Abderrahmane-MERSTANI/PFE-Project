@@ -8,7 +8,13 @@ class HotelsController extends Controller
     {
         $bookings = [];
         $error = '';
-        $success = clean_text(filter_input(INPUT_GET, 'success', FILTER_UNSAFE_RAW), 10);
+        $successFlag = clean_text(filter_input(INPUT_GET, 'success', FILTER_UNSAFE_RAW), 10);
+        $success = '';
+        if ($successFlag === '1') {
+            $success = 'Booking saved.';
+        } elseif ($successFlag === 'deleted') {
+            $success = 'Booking deleted.';
+        }
 
         if (Auth::check()) {
             $model = new HotelBookingModel();
@@ -25,7 +31,7 @@ class HotelsController extends Controller
             'activePage' => 'hotels',
             'bookings' => $bookings,
             'error' => $error,
-            'success' => $success === '1' ? 'Booking saved.' : '',
+            'success' => $success,
         ]);
     }
 
@@ -76,6 +82,41 @@ class HotelsController extends Controller
         $this->redirect('/hotels?success=1');
     }
 
+    public function delete(): void
+    {
+        if (!Auth::check()) {
+            $this->redirect('/login');
+        }
+
+        if (!verify_csrf()) {
+            http_response_code(400);
+            $this->renderForm('Invalid session token. Please try again.');
+            return;
+        }
+
+        $bookingId = clean_int(filter_input(INPUT_POST, 'booking_id', FILTER_UNSAFE_RAW), 1, 1000000000);
+        if ($bookingId === null) {
+            $this->renderForm('Invalid booking selection.');
+            return;
+        }
+
+        $model = new HotelBookingModel();
+
+        try {
+            $deleted = $model->deleteForUser($bookingId, (int) ($_SESSION['user']['id'] ?? 0));
+        } catch (PDOException $exception) {
+            $this->renderForm('Database unavailable. Please try again later.');
+            return;
+        }
+
+        if (!$deleted) {
+            $this->renderForm('Booking not found.');
+            return;
+        }
+
+        $this->redirect('/hotels?success=deleted');
+    }
+
     private function renderForm(
         string $error,
         string $hotel = '',
@@ -102,6 +143,7 @@ class HotelsController extends Controller
             'activePage' => 'hotels',
             'bookings' => $bookings,
             'error' => $error,
+            'success' => '',
             'form' => [
                 'hotel' => $hotel,
                 'city' => $city,

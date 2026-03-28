@@ -171,6 +171,11 @@ $notes = $form['notes'] ?? '';
                     <div class="hotel-meta">
                         <span class="hotel-guests"><?= e((string) $booking['guests']) ?> guests</span>
                         <span class="muted"><?= e(date('M d, Y', strtotime($booking['created_at']))) ?></span>
+                        <form class="hotel-actions" method="post" action="<?= base_url('hotels/delete') ?>" onsubmit="return confirm('Delete this booking?');">
+                            <?= csrf_field() ?>
+                            <input type="hidden" name="booking_id" value="<?= e((string) $booking['id']) ?>">
+                            <button class="btn btn--ghost btn--danger" type="submit">Delete</button>
+                        </form>
                     </div>
                 </article>
             <?php endforeach; ?>

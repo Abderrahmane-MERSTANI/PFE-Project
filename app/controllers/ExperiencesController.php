@@ -8,7 +8,8 @@ class ExperiencesController extends Controller
     {
         $experiences = [];
         $error = '';
-        $success = '';
+        $successFlag = clean_text(filter_input(INPUT_GET, 'success', FILTER_UNSAFE_RAW), 10);
+        $success = $successFlag === '1' ? 'Experience deleted.' : '';
 
         if (Auth::check()) {
             $model = new ExperienceModel();
@@ -63,6 +64,41 @@ class ExperiencesController extends Controller
         $this->redirect('/experiences');
     }
 
+    public function delete(): void
+    {
+        if (!Auth::check()) {
+            $this->redirect('/login');
+        }
+
+        if (!verify_csrf()) {
+            http_response_code(400);
+            $this->renderForm('Invalid session token. Please try again.');
+            return;
+        }
+
+        $experienceId = clean_int(filter_input(INPUT_POST, 'experience_id', FILTER_UNSAFE_RAW), 1, 1000000000);
+        if ($experienceId === null) {
+            $this->renderForm('Invalid experience selection.');
+            return;
+        }
+
+        $model = new ExperienceModel();
+
+        try {
+            $deleted = $model->deleteForUser($experienceId, (int) ($_SESSION['user']['id'] ?? 0));
+        } catch (PDOException $exception) {
+            $this->renderForm('Database unavailable. Please try again later.');
+            return;
+        }
+
+        if (!$deleted) {
+            $this->renderForm('Experience not found.');
+            return;
+        }
+
+        $this->redirect('/experiences?success=1');
+    }
+
     private function renderForm(
         string $error,
         string $title = '',
@@ -86,6 +122,7 @@ class ExperiencesController extends Controller
             'activePage' => 'experiences',
             'experiences' => $experiences,
             'error' => $error,
+            'success' => '',
             'form' => [
                 'title' => $title,
                 'location' => $location,

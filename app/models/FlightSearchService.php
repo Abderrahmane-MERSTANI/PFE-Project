@@ -30,21 +30,48 @@ class FlightSearchService
                 return $results;
             }
 
+            if (!empty($filters['depart_date'])) {
+                $fallback = $filters;
+                $fallback['depart_date'] = null;
+                $fallbackResults = $this->api->search($fallback);
+                if (!empty($fallbackResults)) {
+                    $this->lastError = "Aucun vol en temps reel pour cette date. Affichage des vols du jour.";
+                    return $fallbackResults;
+                }
+            }
+
             if (empty($config['fallback_to_db'])) {
-                $this->lastError = "Aucun résultat depuis l'API. Essayez une autre date ou un autre aéroport.";
+                $this->lastError = "Aucun resultat depuis l'API. Essayez une autre date ou un autre aeroport.";
                 return [];
             }
         } elseif ($enabled) {
-            $this->lastError = "API vols activée mais non configurée. Ajoutez votre clé dans app/config/config.php.";
+            $this->lastError = "API vols activee mais non configuree. Ajoutez votre cle dans app/config/config.php.";
             if (empty($config['fallback_to_db'])) {
                 return [];
             }
         }
 
         try {
-            return $this->db->search($filters);
+            $results = $this->db->search($filters);
+            if (!empty($results)) {
+                return $results;
+            }
+
+            if (!empty($filters['depart_date'])) {
+                $fallback = $filters;
+                $fallback['depart_date'] = null;
+                $fallbackResults = $this->db->search($fallback);
+                if (!empty($fallbackResults)) {
+                    if ($this->lastError === null) {
+                        $this->lastError = "Aucun vol pour cette date. Affichage d'autres dates disponibles.";
+                    }
+                    return $fallbackResults;
+                }
+            }
+
+            return [];
         } catch (PDOException $exception) {
-            $this->lastError = "Base de données indisponible. Importez database/schema.sql ou activez l'API.";
+            $this->lastError = "Base de donnees indisponible. Importez database/schema.sql ou activez l'API.";
             return [];
         }
     }
