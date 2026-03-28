@@ -2,7 +2,10 @@
 $activePage = $activePage ?? '';
 ?>
 <nav class="nav">
-    <div class="nav__brand">AeroLux</div>
+    <div class="nav__brand">
+        <img class="nav__logo" src="<?= base_url('assets/images/aerolux-logo.svg') ?>" alt="AeroLux logo">
+        <span>AeroLux</span>
+    </div>
     <div class="nav__links">
         <a class="nav__link <?= $activePage === 'flights' ? 'is-active' : '' ?>" href="<?= base_url('/') ?>">Flights</a>
         <a class="nav__link <?= $activePage === 'hotels' ? 'is-active' : '' ?>" href="<?= base_url('hotels') ?>">Hotels</a>

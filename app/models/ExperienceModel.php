@@ -32,4 +32,17 @@ class ExperienceModel
 
         return $stmt->fetchAll();
     }
+
+    public function deleteForUser(int $id, int $userId): bool
+    {
+        $stmt = Database::connection()->prepare(
+            'DELETE FROM experiences WHERE id = :id AND user_id = :user_id'
+        );
+        $stmt->execute([
+            ':id' => $id,
+            ':user_id' => $userId,
+        ]);
+
+        return $stmt->rowCount() > 0;
+    }
 }

@@ -17,7 +17,7 @@ const formatDuration = (value) => {
     }
     const hours = Math.floor(minutes / 60);
     const mins = minutes % 60;
-    return `${hours}h ${String(mins).padStart(2, '0')}m`;
+    return `${hours}h ${String(mins).padStart(2, '0')}m`;   // Converts 125 to "2h 05m"
 };
 
 const formatPrice = (value) => {
@@ -25,7 +25,7 @@ const formatPrice = (value) => {
     if (!Number.isFinite(number) || number <= 0) {
         return 'On request';
     }
-    return `${new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 }).format(number)} EUR`;
+    return `${new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 }).format(number)} EUR`;  // Converts 1234.56 to "1,235 EUR"
 };
 
 const formatStops = (value) => {
@@ -36,7 +36,7 @@ const formatStops = (value) => {
     if (stops === 1) {
         return '1 stop';
     }
-    return `${stops}+ stops`;
+    return `${stops}+ stops`; // Converts 2 to "2+ stops"
 };
 
 document.addEventListener('DOMContentLoaded', () => {

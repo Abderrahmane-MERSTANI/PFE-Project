@@ -90,9 +90,19 @@ a {
 }
 
 .nav__brand {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
     font-family: var(--font-heading);
     font-size: 1.6rem;
     letter-spacing: 0.04em;
+}
+
+.nav__logo {
+    width: 36px;
+    height: 36px;
+    flex: 0 0 auto;
+    filter: drop-shadow(0 6px 14px rgba(8, 12, 26, 0.5));
 }
 
 .nav__links {
@@ -181,6 +191,17 @@ a {
     border-color: rgba(255, 255, 255, 0.6);
 }
 
+.btn--danger {
+    border-color: rgba(241, 80, 80, 0.55);
+    color: #ffd7d7;
+    background: rgba(241, 80, 80, 0.12);
+}
+
+.btn--danger:hover {
+    border-color: rgba(241, 80, 80, 0.85);
+    box-shadow: 0 12px 26px rgba(241, 80, 80, 0.2);
+}
+
 .text-link {
     color: var(--accent);
 }
@@ -261,6 +282,12 @@ a {
     gap: 1rem;
 }
 
+.search-card__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+}
+
 .field {
     display: flex;
     flex-direction: column;
@@ -278,13 +305,22 @@ a {
 .filters__form select,
 .filters__form input[type='number'],
 .filters__form input[type='date'],
-.filters__form input[type='text'],
-.filters__form input[type='range'] {
+.filters__form input[type='text'] {
     background: rgba(15, 22, 36, 0.7);
     border: 1px solid rgba(255, 255, 255, 0.12);
     border-radius: 12px;
     color: var(--text);
     padding: 0.65rem 0.8rem;
+    color: var(--text);
+    font-size: 0.9rem;
+    font-family: var(--font-body);
+}
+
+.filters__form input[type='range'] {
+    background: transparent;
+    border: 0;
+    padding: 0;
+    color: var(--text);
     font-size: 0.9rem;
     font-family: var(--font-body);
 }
@@ -304,15 +340,32 @@ a {
 }
 
 .results {
-    display: grid;
-    grid-template-columns: minmax(220px, 280px) 1fr;
+    display: flex;
     gap: 2rem;
+    align-items: flex-start;
+}
+
+.filters {
+    align-self: flex-start;
+    justify-self: start;
+    display: inline-flex;
+    flex-direction: column;
+    height: auto;
+    min-height: 0;
+    flex: 0 0 240px;
+    max-width: 240px;
+}
+
+.filters.glass-card {
+    padding: 1.5rem;
 }
 
 .results__main {
     display: flex;
     flex-direction: column;
     gap: 1.5rem;
+    flex: 1 1 auto;
+    min-width: 0;
 }
 
 .results__header {
@@ -395,6 +448,10 @@ a {
     align-items: flex-end;
     gap: 0.4rem;
     font-size: 0.85rem;
+}
+
+.experience-actions {
+    margin-top: 0.4rem;
 }
 
 .experience-rating {
@@ -854,6 +911,10 @@ a {
     font-size: 0.85rem;
 }
 
+.hotel-actions {
+    margin-top: 0.4rem;
+}
+
 .hotel-guests {
     font-weight: 600;
 }
@@ -1027,7 +1088,14 @@ a {
     }
 
     .results {
-        grid-template-columns: 1fr;
+        flex-direction: column;
+    }
+
+    .filters {
+        align-self: stretch;
+        flex: 1 1 auto;
+        width: 100%;
+        max-width: 100%;
     }
 
     .experience-layout {

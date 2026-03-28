@@ -20,7 +20,7 @@ class FlightApiModel
         }
 
         $query = $this->buildQuery($filters);
-        if (empty($query)) {
+        if (empty($query) && empty($this->config['allow_empty_query'])) {
             return [];
         }
 
@@ -67,6 +67,10 @@ class FlightApiModel
 
         if (!empty($filters['airline'])) {
             $query['airline_name'] = $filters['airline'];
+        }
+
+        if (empty($query) && !empty($this->config['allow_empty_query'])) {
+            $query['flight_date'] = (new DateTimeImmutable('today'))->format('Y-m-d');
         }
 
         if (empty($query)) {

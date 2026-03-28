@@ -6,8 +6,8 @@ class FlightFilters
 {
     public static function fromRequest(): array
     {
-        $origin = clean_text(filter_input(INPUT_GET, 'origin', FILTER_UNSAFE_RAW));
-        $destination = clean_text(filter_input(INPUT_GET, 'destination', FILTER_UNSAFE_RAW));
+        $origin = self::normalizeLocation(clean_text(filter_input(INPUT_GET, 'origin', FILTER_UNSAFE_RAW)));
+        $destination = self::normalizeLocation(clean_text(filter_input(INPUT_GET, 'destination', FILTER_UNSAFE_RAW)));
         $departDate = clean_date(filter_input(INPUT_GET, 'depart_date', FILTER_UNSAFE_RAW));
         $returnDate = clean_date(filter_input(INPUT_GET, 'return_date', FILTER_UNSAFE_RAW));
         $passengers = clean_int(filter_input(INPUT_GET, 'passengers', FILTER_UNSAFE_RAW), 1, 9);
@@ -34,6 +34,45 @@ class FlightFilters
             'stops' => $stops,
             'airline' => $airline,
             'sort' => $sort,
+        ];
+    }
+
+    private static function normalizeLocation(string $value): string
+    {
+        $value = trim($value);
+        if ($value === '') {
+            return '';
+        }
+
+        $upper = strtoupper(preg_replace('/\s+/', '', $value));
+        if (preg_match('/^[A-Z]{3}$/', $upper)) {
+            $map = self::iataToCity();
+            if (isset($map[$upper])) {
+                return $map[$upper];
+            }
+        }
+
+        return $value;
+    }
+
+    private static function iataToCity(): array
+    {
+        return [
+            'ATH' => 'Athens',
+            'BER' => 'Berlin',
+            'BKK' => 'Bangkok',
+            'CPT' => 'Cape Town',
+            'DOH' => 'Doha',
+            'DXB' => 'Dubai',
+            'LON' => 'London',
+            'LYS' => 'Lyon',
+            'MAD' => 'Madrid',
+            'MRS' => 'Marseille',
+            'MUC' => 'Munich',
+            'NCE' => 'Nice',
+            'NYC' => 'New York',
+            'PAR' => 'Paris',
+            'ROM' => 'Rome',
         ];
     }
 }

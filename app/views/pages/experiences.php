@@ -1,6 +1,7 @@
 <?php
 $experiences = $experiences ?? [];
 $error = $error ?? '';
+$success = $success ?? '';
 $form = $form ?? [];
 $title = $form['title'] ?? '';
 $location = $form['location'] ?? '';
@@ -19,6 +20,9 @@ $ratingValue = $form['rating'] ?? 5;
         <h2>Add a new experience</h2>
         <?php if ($error !== '') : ?>
             <div class="alert"><?= e($error) ?></div>
+        <?php endif; ?>
+        <?php if ($success !== '') : ?>
+            <div class="alert alert--success"><?= e($success) ?></div>
         <?php endif; ?>
 
         <?php if (!Auth::check()) : ?>
@@ -72,6 +76,11 @@ $ratingValue = $form['rating'] ?? 5;
                     <div class="experience-meta">
                         <span class="experience-rating">Rating <?= e((string) $experience['rating']) ?>/5</span>
                         <span class="muted"><?= e(date('M d, Y', strtotime($experience['created_at']))) ?></span>
+                        <form class="experience-actions" method="post" action="<?= base_url('experiences/delete') ?>" onsubmit="return confirm('Delete this experience?');">
+                            <?= csrf_field() ?>
+                            <input type="hidden" name="experience_id" value="<?= e((string) $experience['id']) ?>">
+                            <button class="btn btn--ghost btn--danger" type="submit">Delete</button>
+                        </form>
                     </div>
                 </article>
             <?php endforeach; ?>
